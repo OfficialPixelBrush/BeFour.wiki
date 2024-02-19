@@ -1,6 +1,6 @@
 The Instruction set of the B4 is as follows.
 
-| #   | Instruction | A Mode                 | B Mode             |
+| #   | Instruction | Mode A                 | Mode B             |
 | --- | ----------- | ---------------------- | ------------------ |
 | 0   | LDI         | Load imm into A        | Load imm into B    |
 | 1   | PT          | Put B into A           | Put A into B       |
@@ -23,11 +23,23 @@ When Bit 3 is low, the Instruction is in A-Mode. Consequently, if Bit 3 is high,
 
 For example, LDI 15,B would be represented as 0xF8, while LDI 15,A would be 0xF0.
 
+# Instructions in which the immediate is ignored
+As of now, there's a few instructions that don't utilize the immediate value under certain conditions.
+| Inst  | Mode | Reason                                                                                                                                                                                            |
+| ----- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PT    | A&B  | No need to utilize imm for this operation                                                                                                                                                         |
+| ADD   | B    | B is already used in the addition, so there's no way to integrate the immediate value.                                                                                                            |
+| NAND  | B    | See reason for ADD in Mode B.                                                                                                                                                                     |
+| LD/ST | A/B  | The immediate value is ignored, as using it would be impossible because the immediate value is never cached anywhere. Thus, by moving the address elsewhere, the immediate would become inaccessible. |
+| CMP   | A/B  | The immediate is not utilized.                                                                                                                                                                    |
+
+As of now, the processor ignores the immediate value for these instructions, however, this might change with a future iteration. For example, if an upgraded 8-Bit Version were made, one of these instructions could be used to go from the 4-Bit Compatible Mode into the 8-Bit native mode.
+
 # Behavior of PC when jumping
-Important to note is how the Program Counter works in A- and B-Mode.
+Important to note is how the Program Counter works in Mode A and B.
 
-## A-Mode (near)
-If A-Mode is used, only the lower nybble of PC is modified. This modification only works within the current Sector, meaning that short jumps between 16-Byte blocks isn't possible.
+## Mode A (near)
+If Mode A is used, only the lower nybble of PC is modified. This modification only works within the current Sector, meaning that short jumps between 16-Byte blocks isn't possible.
 
-## B-Mode (far)
-If B-Mode is utilized, only the upper nybble of PC is modified. This modification changes the upper nybble of PC to whatever the provided immediate value is, while also clearing the lower nybble of PC, resulting in the next instruction being read from the start of the Sector.
+## Mode B (far)
+If Mode B is utilized, only the upper nybble of PC is modified. This modification changes the upper nybble of PC to whatever the provided immediate value is, while also clearing the lower nybble of PC, resulting in the next instruction being read from the start of the Sector.
