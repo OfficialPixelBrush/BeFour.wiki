@@ -1,15 +1,15 @@
 The Instruction set of the B4 is as follows.
 
-| #   | Instruction | A Mode                 | B Mode            |
-| --- | ----------- | ---------------------- | ----------------- |
-| 0   | LDI         | Load imm into A        | Load imm into B   |
-| 1   | PT          | Put B into A           | Put A into B      |
-| 2   | ADD         | A = A+imm              | A = A+B           |
-| 3   | NAND        | A = A **nand** imm     | A = A **nand** B  |
-| 4   | LD/ST       | Load from \[B\] into A | Store A at \[B\]  |
-| 5   | CMP         | c = 1 (? A==B)         | c = 1 (? A!=B)    |
-| 6   | JPC         | PCL = imm (1 ? C)      | PCH = imm (1 ? C) |
-| 7   | JPZ         | PCL = imm (A ? Z)      | PCH = imm (A ? Z) |
+| #   | Instruction | A Mode                 | B Mode             |
+| --- | ----------- | ---------------------- | ------------------ |
+| 0   | LDI         | Load imm into A        | Load imm into B    |
+| 1   | PT          | Put B into A           | Put A into B       |
+| 2   | ADD         | A = A+imm              | A = A+B            |
+| 3   | NAND        | A = A **nand** imm     | A = A **nand** B   |
+| 4   | LD/ST       | Load from \[B\] into A | Store A at \[B\]   |
+| 5   | CMP         | c = 1 (? A==B)         | c = 1 (? A!=B)     |
+| 6   | JPC         | PCL = imm (? C==1)     | PCH = imm (? C==1) |
+| 7   | JPZ         | PCL = imm (? A==0)     | PCH = imm (? A==0) |
 
 # Structure
 Each instruction and it's immediate data (imm) is contained within a single byte.
