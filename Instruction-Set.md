@@ -27,7 +27,7 @@ For example, LDI 15,B would be represented as 0xF8, while LDI 15,A would be 0xF0
 As of now, there's a few instructions that don't utilize the immediate value under certain conditions.
 | Inst  | Mode | Reason                                                                                                                                                                                            |
 | ----- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PT    | A&B  | No need to utilize imm for this operation                                                                                                                                                         |
+| PT    | A/B  | No need to utilize immediate for this operation                                                                                                                                                         |
 | ADD   | B    | B is already used in the addition, so there's no way to integrate the immediate value.                                                                                                            |
 | NAND  | B    | See reason for ADD in Mode B.                                                                                                                                                                     |
 | LD/ST | A/B  | The immediate value is ignored, as using it would be impossible because the immediate value is never cached anywhere. Thus, by moving the address elsewhere, the immediate would become inaccessible. |
