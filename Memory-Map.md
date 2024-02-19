@@ -1,6 +1,6 @@
 The memory map of the B4 is very simple. Due to the Program Counter being 8-Bit, it's only possible to address up to 256 Bytes.
 
-In addition to this, jumping to specific address' is only partially possible, due to the quirks of A-Mode (near) and B-Mode (far) jumps.
+In addition to this, jumping to specific address' is only partially possible, due to the quirks of Mode A (near) and Mode B (far) jumps.
 (See the instruction set page for more info)
 
 # Memory Map
