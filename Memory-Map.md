@@ -6,7 +6,11 @@ In addition to this, jumping to specific address' is only partially possible, du
 # Memory Map
 The B4 memory map consists of 16 Sectors, the first 15 of which can only be read from (0x0-0xE).
 
-## Sector 0xF
+| 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | A   | B   | C   | D   | E   | F   |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R   | R   | R   | R   | R   | R   | R   | R   | R   | R   | R   | R   | R   | R   | R   | RW  | 
+
+## Sector F
 The last sector (0xF) is both readable and writable, and is thus also the part of memory that is addressed when loading or storing data via register B, where B provides the lower address nybble of the to-be-modified RAM address.
 
 # What is a Sector?
