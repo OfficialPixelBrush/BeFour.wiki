@@ -25,13 +25,10 @@ For example, LDI 15,B would be represented as 0xF8, while LDI 15,A would be 0xF0
 
 # Instructions in which the immediate is ignored
 As of now, there's a few instructions that don't utilize the immediate value under certain conditions.
-| Inst  | Mode | Reason                                                                                                                                                                                            |
-| ----- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PT    | A/B  | No need to utilize immediate for this operation                                                                                                                                                         |
-| ADD   | B    | B is already used in the addition, so there's no way to integrate the immediate value.                                                                                                            |
-| NAND  | B    | See reason for ADD in Mode B.                                                                                                                                                                     |
-| LD/ST | A/B  | The immediate value is ignored, as using it would be impossible because the immediate value is never cached anywhere. Thus, by moving the address elsewhere, the immediate would become inaccessible. |
-| CMP   | A/B  | The immediate is not utilized.                                                                                                                                                                    |
+| Inst              | Mode | Reason                                                                                 |
+| ----------------- | ---- | -------------------------------------------------------------------------------------- |
+| ADD, NAND, LD, ST | B    | B is already used in the operation, so there's no way to integrate the immediate value |
+| CMP               | A/B  | The immediate is not utilized.                                                         |
 
 As of now, the processor ignores the immediate value for these instructions, however, this might change with a future iteration. For example, if an upgraded 8-Bit Version were made, one of these instructions could be used to go from the 4-Bit Compatible Mode into the 8-Bit native mode.
 
@@ -48,7 +45,7 @@ If Mode B is utilized, only the upper nybble of PC is modified. This modificatio
 Some Instructions, while developing this processor, have been replaced or retired through it's development. Be it for the sake of hardware simplicity, adding functionality to the architecture or simply for becoming redundant.
 
 ## PT
-The PT Instruction was used to put the contents of either A or B into the other Register. It has been retired and replaced by the dedicated LD Instruction as of the 20. Feb, 2024.
+The PT Instruction was used to put the contents of either A or B into the other Register. It was retired and replaced by the dedicated LD Instruction on the 20. Feb, 2024.
 
 ## LDST
-The LDST Instruction was used to Load and Store Data in/out of A, while using B as a pointer. It has been retired and replaced by the dedicated LD and ST Instructions as of the 20. Feb, 2024
+The LDST Instruction was used to Load and Store Data in/out of A, while using B as a pointer. Additionally, the immediate was originally not used for either, as it was never cached, however the immediate is now cached alongside the Instruction nybble. The instruction was retired and replaced by the dedicated LD and ST Instructions on the 20. Feb, 2024
