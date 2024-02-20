@@ -1,15 +1,15 @@
 The Instruction set of the B4 is as follows.
 
-| #   | Instruction | Mode A                 | Mode B             |
-| --- | ----------- | ---------------------- | ------------------ |
-| 0   | LDI         | Load imm into A        | Load imm into B    |
-| 1   | PT          | Put B into A           | Put A into B       |
-| 2   | ADD         | A = A+imm              | A = A+B            |
-| 3   | NAND        | A = A **nand** imm     | A = A **nand** B   |
-| 4   | LD/ST       | Load from \[B\] into A | Store A at \[B\]   |
-| 5   | CMP         | c = 1 (? A==B)         | c = 1 (? A!=B)     |
-| 6   | JPC         | PCL = imm (? C==1)     | PCH = imm (? C==1) |
-| 7   | JPZ         | PCL = imm (? A==0)     | PCH = imm (? A==0) |
+| #   | Instruction | Mode A                   | Mode B                 |
+| --- | ----------- | ------------------------ | ---------------------- |
+| 0   | LDI         | Load imm into A          | Load imm into B        |
+| 1   | LD          | Load from \[imm\] into A | Load from \[B\] into A |
+| 2   | ADD         | A = A+imm                | A = A+B                |
+| 3   | NAND        | A = A **nand** imm       | A = A **nand** B       |
+| 4   | CMP         | c = 1 ? A=B              | c = 1 ? A!=B           |
+| 5   | ST          | Store A at \[imm\]       | Store A at \[B\]       |
+| 6   | JPC         | PCL = imm (1 ? C)        | PCH = imm (1 ? C)      |
+| 7   | JPZ         | PCL = imm (A ? Z)        | PCH = imm (A ? Z)      |
 
 # Structure
 Each instruction and it's immediate data (imm) is contained within a single byte.
@@ -43,3 +43,12 @@ If Mode A is used, only the lower nybble of PC is modified. This modification on
 
 ## Mode B (far)
 If Mode B is utilized, only the upper nybble of PC is modified. This modification changes the upper nybble of PC to whatever the provided immediate value is, while also clearing the lower nybble of PC, resulting in the next instruction being read from the start of the Sector.
+
+# Retired Instructions
+Some Instructions, while developing this processor, have been replaced or retired through it's development. Be it for the sake of hardware simplicity, adding functionality to the architecture or simply for becoming redundant.
+
+## PT
+The PT Instruction was used to put the contents of either A or B into the other Register. It has been retired and replaced by the dedicated LD Instruction as of the 20. Feb, 2024.
+
+## LDST
+The LDST Instruction was used to Load and Store Data in/out of A, while using B as a pointer. It has been retired and replaced by the dedicated LD and ST Instructions as of the 20. Feb, 2024
