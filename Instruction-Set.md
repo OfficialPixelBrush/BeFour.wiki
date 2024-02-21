@@ -3,11 +3,11 @@ The Instruction set of the B4 is as follows.
 | #   | Instruction | Mode A                   | Mode B                 |
 | --- | ----------- | ------------------------ | ---------------------- |
 | 0   | LDI         | Load imm into A          | Load imm into B        |
-| 1   | LD          | Load from \[imm\] into A | Load from \[B\] into A |
+| 1   | ST          | Store A at \[imm\]       | Store A at \[B\]       |
 | 2   | ADD         | A = A+imm                | A = A+B                |
 | 3   | NAND        | A = A **nand** imm       | A = A **nand** B       |
 | 4   | CMP         | c = 1 ? A=B              | c = 1 ? A!=B           |
-| 5   | ST          | Store A at \[imm\]       | Store A at \[B\]       |
+| 5   | LD          | Load from \[imm\] into A | Load from \[B\] into A |
 | 6   | JPC         | PCL = imm (1 ? C)        | PCH = imm (1 ? C)      |
 | 7   | JPZ         | PCL = imm (A ? Z)        | PCH = imm (A ? Z)      |
 
