@@ -43,6 +43,8 @@ This instruction loads an immediate into the specified Register, be it A or B.
 This instruction loads data from the pointed-at memory location into the specified Register, be it A or B.
 
 ## ADD and NAND
+Independent of the Mode, if the result of the ADD Instruction is greater than 15 (0xF), it will enable the conditional flag.
+
 ### Mode A
 In mode A, the arithmetic operations utilize the immediate value provided with the instruction.
 
@@ -58,8 +60,8 @@ This instruction is used to set or reset the conditional flag, based on several 
 | --- | -------- | ----------------------------- | ----------------------------- |
 | 0   | Set      | Sets Condition Flag           | Reset Condition Flag          |
 | 1   | Zero     | Sets Condition Flag if A == 0 | Sets Condition Flag if A != 0 |
-| 2   | Carry    | Sets if Carry Flag is 1       | Set if Carry Flag is 0        |
-| 3   | Equal    | Sets if A == B                | Set if Carry Flag is A != B   |
+| 2   | Equal    | Sets if A == B                | Set if Carry Flag is A != B   |
+| 4   | Sign     | Sets if highest bit of A == 1 | Set if highest bit of A != 1  | 
 
 The compare mode is provided by the immediate value.
 
