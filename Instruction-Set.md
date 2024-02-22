@@ -58,7 +58,8 @@ This instruction is used to set or reset the conditional flag, based on several 
 | --- | -------- | ----------------------------- | ----------------------------- |
 | 0   | Set      | Sets Condition Flag           | Reset Condition Flag          |
 | 1   | Zero     | Sets Condition Flag if A == 0 | Sets Condition Flag if A != 0 |
-| 2   | Carry    | Sets if Carry Flag is 1       | Set if Carry Flag is 0        | 
+| 2   | Carry    | Sets if Carry Flag is 1       | Set if Carry Flag is 0        |
+| 3   | Equal    | Sets if A == B                | Set if Carry Flag is A != B   |
 
 The compare mode is provided by the immediate value.
 
