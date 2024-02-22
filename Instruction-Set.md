@@ -6,7 +6,7 @@ The Instruction set of the B4 is as follows.
 | 1   | LD          | Load from \[imm\] into A | Load from \[imm\] into B |
 | 2   | ADD         | A = A+imm                | A = A+B                  |
 | 3   | NAND        | A = A **nand** imm       | A = A **nand** B         |
-| 4   | CMP         | c = 1 ? A=B              | c = 1 ? A!=B             |
+| 4   | CMP         | C = Condition            | c = !Condition           |
 | 5   | ST          | Store A at \[imm\]       | Store B at \[imm\]       |
 | 6   | JPC         | PCL = imm (1 ? C)        | PCH = imm (1 ? C)        |
 | 7   | JPZ         | PCL = imm (A ? Z)        | PCH = imm (A ? Z)        |
@@ -28,9 +28,54 @@ As of now, there's a few instructions that don't utilize the immediate value und
 | Inst      | Mode | Reason                                                                                 |
 | --------- | ---- | -------------------------------------------------------------------------------------- |
 | ADD, NAND | B    | B is already used in the operation, so there's no way to integrate the immediate value |
-| CMP       | A/B  | The immediate is not utilized.                                                         |
 
 As of now, the processor ignores the immediate value for these instructions, however, this might change with a future iteration. For example, if an upgraded 8-Bit Version were made, one of these instructions could be used to go from the 4-Bit Compatible Mode into the 8-Bit native mode.
+
+# Explanation of each Instruction
+## LDI (A/B)
+(**L**oa**d** **I**mmediate)
+
+This instruction loads an immediate into the specified Register, be it A or B. 
+
+## LD (A/B)
+(**L**oa**d**)
+
+This instruction loads data from the pointed-at memory location into the specified Register, be it A or B.
+
+## ADD and NAND
+### Mode A
+In mode A, the arithmetic operations utilize the immediate value provided with the instruction.
+
+### Mode B
+In mode B, the arithmetic operations utilize the value of Register B, and ignore the value provided with the instruction
+
+## CMP (A/B)
+(**C**o**mp**are)
+
+This instruction is used to set or reset the conditional flag, based on several conditions.
+
+| #   | CMP Mode | Mode A                        | Mode B                        |
+| --- | -------- | ----------------------------- | ----------------------------- |
+| 0   | Set      | Sets Condition Flag           | Reset Condition Flag          |
+| 1   | Zero     | Sets Condition Flag if A == 0 | Sets Condition Flag if A != 0 |
+| 2   | Carry    | Sets if Carry Flag is 1       | Set if Carry Flag is 0        | 
+
+The compare mode is provided by the immediate value.
+
+## ST (A/B)
+(**St**ore)
+
+This instruction is used to store the contents of either the A or B Register in the specified memory location, provided by the immediate value.
+
+## JP (A/B)
+(**J**um**p**)
+
+This instruction is used to jump to a memory location unconditionally. The address to be jumped to is taken from the immediate.
+
+## JPC (A/B)
+(**J**um**p** **C**onditionally)
+
+This instruction is used to jump to a memory location conditionally. The address to be jumped to is taken from the immediate
 
 # Behavior of PC when jumping
 Important to note is how the Program Counter works in Mode A and B.
@@ -48,7 +93,10 @@ Some Instructions, while developing this processor, have been replaced or retire
 The PT Instruction was used to put the contents of either A or B into the other Register. It was retired and replaced by the dedicated LD Instruction on the 20. Feb, 2024.
 
 ## LDST
-The LDST Instruction was used to Load and Store Data in/out of A, while using B as a pointer. Additionally, the immediate was originally not used for either, as it was never cached, however the immediate is now cached alongside the Instruction nybble. The instruction was retired and replaced by the dedicated LD and ST Instructions on the 20. Feb, 2024
+The LDST Instruction was used to Load and Store Data in/out of A, while using B as a pointer. Additionally, the immediate was originally not used for either, as it was never cached, however the immediate is now cached alongside the Instruction nybble. The instruction was retired and replaced by the dedicated LD and ST Instructions on the 20. Feb, 2024.
 
 ## Utilizing B as a Pointer
-The feature to utilize B as a Pointer was one of the first design decisions of this Project, but after the removal of the PT instruction, it became very clear that without some way to load a non-immediate value to B, more complex operations would be very difficult to do. This feature was retired and replaced with immediate loading and storing of B on the 22. Feb, 2024
+The feature to utilize B as a Pointer was one of the first design decisions of this Project, but after the removal of the PT instruction, it became very clear that without some way to load a non-immediate value to B, more complex operations would be very difficult to do. This feature was retired and replaced with immediate loading and storing of B on the 22. Feb, 2024.
+
+## Dedicated Zero and Carry Jump
+The feature to jump conditionally with only the Zero or Carry Flag, while first seeming useful, turned out to be a nightmare to work with. This feature was retired and replaced with the more advanced Compare Instruction on the 22. Feb, 2024.
