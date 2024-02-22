@@ -32,13 +32,13 @@ As of now, there's a few instructions that don't utilize the immediate value und
 As of now, the processor ignores the immediate value for these instructions, however, this might change with a future iteration. For example, if an upgraded 8-Bit Version were made, one of these instructions could be used to go from the 4-Bit Compatible Mode into the 8-Bit native mode.
 
 # Explanation of each Instruction
-## LDI (A/B)
-(**L**oa**d** **I**mmediate)
+## LDI
+(**L**oa**D** **I**mmediate)
 
 This instruction loads an immediate into the specified Register, be it A or B. 
 
-## LD (A/B)
-(**L**oa**d**)
+## LD
+(**L**oa**D**)
 
 This instruction loads data from the pointed-at memory location into the specified Register, be it A or B.
 
@@ -49,8 +49,8 @@ In mode A, the arithmetic operations utilize the immediate value provided with t
 ### Mode B
 In mode B, the arithmetic operations utilize the value of Register B, and ignore the value provided with the instruction
 
-## CMP (A/B)
-(**C**o**mp**are)
+## CMP
+(**C**o**MP**are)
 
 This instruction is used to set or reset the conditional flag, based on several conditions.
 
@@ -62,18 +62,18 @@ This instruction is used to set or reset the conditional flag, based on several 
 
 The compare mode is provided by the immediate value.
 
-## ST (A/B)
-(**St**ore)
+## ST
+(**ST**ore)
 
 This instruction is used to store the contents of either the A or B Register in the specified memory location, provided by the immediate value.
 
-## JP (A/B)
-(**J**um**p**)
+## JP
+(**J**um**P**)
 
 This instruction is used to jump to a memory location unconditionally. The address to be jumped to is taken from the immediate.
 
-## JPC (A/B)
-(**J**um**p** **C**onditionally)
+## JPC
+(**J**um**P** **C**onditionally)
 
 This instruction is used to jump to a memory location conditionally. The address to be jumped to is taken from the immediate
 
