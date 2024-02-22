@@ -99,4 +99,4 @@ The LDST Instruction was used to Load and Store Data in/out of A, while using B 
 The feature to utilize B as a Pointer was one of the first design decisions of this Project, but after the removal of the PT instruction, it became very clear that without some way to load a non-immediate value to B, more complex operations would be very difficult to do. This feature was retired and replaced with immediate loading and storing of B on the 22. Feb, 2024.
 
 ## Dedicated Zero and Carry Jump
-The feature to jump conditionally with only the Zero or Carry Flag, while first seeming useful, turned out to be a nightmare to work with. This feature was retired and replaced with the more advanced Compare Instruction on the 22. Feb, 2024.
+The feature to jump conditionally with only the Zero or Carry Flag, while first seeming useful, turned out to be a nightmare to work with. This feature was retired and replaced with the simpler conditional and unconditional jump, alongside the more advanced Compare Instruction on the 22. Feb, 2024.
