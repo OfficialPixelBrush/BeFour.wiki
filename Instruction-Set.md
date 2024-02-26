@@ -36,6 +36,7 @@ As of now, the processor ignores the immediate value for these instructions, how
 (**L**oa**D** **I**mmediate)
 
 This instruction loads an immediate into the specified Register, be it A or B. 
+The immediate is taken from the upper nybble of whichever location is specified.
 
 ## LD
 (**L**oa**D**)
@@ -55,20 +56,29 @@ In mode B, the arithmetic operations utilize the value of Register B, and ignore
 (**C**o**MP**are)
 
 This instruction is used to set or reset the conditional flag, based on several conditions.
+The compare mode is provided by the immediate value.
 
 | #   | CMP Mode | Mode A                        | Mode B                        |
 | --- | -------- | ----------------------------- | ----------------------------- |
 | 0   | Set      | Sets Condition Flag           | Reset Condition Flag          |
 | 1   | Zero     | Sets Condition Flag if A == 0 | Sets Condition Flag if A != 0 |
 | 2   | Equal    | Sets if A == B                | Set if Carry Flag is A != B   |
-| 3   | Sign     | Sets if highest bit of A == 1 | Set if highest bit of A != 1  | 
+| 3   | Sign     | Sets if highest bit of A == 1 | Set if highest bit of A != 1  |
+| 4   | Device 0 | Sets if Dev0 == 1             | Sets if Dev0 != 1             | 
+| 5   | Device 1 | Sets if Dev1 == 1             | Sets if Dev1 != 1             | 
+| 6   | Device 2 | Sets if Dev2 == 1             | Sets if Dev2 != 1             | 
+| 7   | Device 3 | Sets if Dev3 == 1             | Sets if Dev3 != 1             | 
 
-The compare mode is provided by the immediate value.
+The values above Flag #3 are reserved for miscellaneous purposes, such as being notified of an incoming signal from an external device. As such, these signals are labelled Device 0-3.
+The highest bit of the immediate is ignored.
 
 ## ST
 (**ST**ore)
 
-This instruction is used to store the contents of either the A or B Register in the specified memory location, provided by the immediate value.
+This instruction is used to store the contents of either the A or B Register in the upper nybble of the specified memory location, provided by the immediate value.
+It also always stores B into the lower Nybble, allowing for Instructions to be written into RAM when using Mode A.
+For example, loading 2 into B, and 5 into A, then storing A.
+This would be executed as an Add Immediate Instruction, where the immediate is 5.
 
 ## JP
 (**J**um**P**)
