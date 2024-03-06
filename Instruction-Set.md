@@ -6,10 +6,10 @@ The Instruction set of the B4 is as follows.
 | 1   | LD          | Load from \[imm\] into A | Load from \[imm\] into B |
 | 2   | ADD         | A = A+imm                | A = A+B                  |
 | 3   | NAND        | A = A **nand** imm       | A = A **nand** B         |
-| 4   | CMP         | C = Condition            | c = !Condition           |
+| 4   | CMP         | C = Condition            | C = !Condition           |
 | 5   | ST          | Store A at \[imm\]       | Store B at \[imm\]       |
-| 6   | JPC         | PCL = imm (1 ? C)        | PCH = imm (1 ? C)        |
-| 7   | JPZ         | PCL = imm (A ? Z)        | PCH = imm (A ? Z)        |
+| 6   | JP          | PCL = imm                | PCH = imm                |
+| 7   | JPC         | PCL = imm (1 ? c)        | PCH = imm (1 ? c)        |
 
 # Structure
 Each instruction and it's immediate data (imm) is contained within a single byte.
